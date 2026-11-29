@@ -1,0 +1,172 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_section",
+  "enabled",
+  "base_url",
+  "tenant_id",
+  "api_key",
+  "column_break_conn",
+  "timeout",
+  "suggest_cost_center",
+  "test_connection",
+  "connection_status",
+  "fields_section",
+  "send_supplier",
+  "send_item_code",
+  "send_item_group",
+  "column_break_fields",
+  "send_uom",
+  "send_amount",
+  "advanced_section",
+  "salt"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Connection"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1"
+  },
+  {
+   "fieldname": "base_url",
+   "fieldtype": "Data",
+   "label": "API base URL",
+   "default": "https://api.becda.com",
+   "reqd": 1,
+   "description": "Change only for an on-premise Becda server."
+  },
+  {
+   "fieldname": "tenant_id",
+   "fieldtype": "Data",
+   "label": "Tenant ID",
+   "description": "From the Becda portal, API keys page."
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API key",
+   "length": 255,
+   "description": "Stored encrypted. Use a write key: a read-only key can suggest but cannot learn."
+  },
+  {
+   "fieldname": "column_break_conn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "timeout",
+   "fieldtype": "Int",
+   "label": "Timeout (seconds)",
+   "default": "5",
+   "description": "Becda never blocks saving: after this time the line is saved without a suggestion."
+  },
+  {
+   "fieldname": "suggest_cost_center",
+   "fieldtype": "Check",
+   "label": "Also suggest the cost center",
+   "default": "1",
+   "description": "Each line then uses two decisions (account and cost center)."
+  },
+  {
+   "fieldname": "test_connection",
+   "fieldtype": "Button",
+   "label": "Test connection"
+  },
+  {
+   "fieldname": "connection_status",
+   "fieldtype": "Small Text",
+   "label": "Last test",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fields_section",
+   "fieldtype": "Section Break",
+   "label": "What is sent to Becda",
+   "description": "Only these fields are sent. Supplier, item code and company are sent as salted hashes, never as plain text. Names, descriptions, addresses and exact amounts are never sent."
+  },
+  {
+   "fieldname": "send_supplier",
+   "fieldtype": "Check",
+   "label": "Supplier (hashed tax id)",
+   "default": "1"
+  },
+  {
+   "fieldname": "send_item_code",
+   "fieldtype": "Check",
+   "label": "Item code (hashed)",
+   "default": "1"
+  },
+  {
+   "fieldname": "send_item_group",
+   "fieldtype": "Check",
+   "label": "Item group",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_fields",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "send_uom",
+   "fieldtype": "Check",
+   "label": "Unit of measure",
+   "default": "1"
+  },
+  {
+   "fieldname": "send_amount",
+   "fieldtype": "Check",
+   "label": "Amount band",
+   "default": "1",
+   "description": "A range such as 100-1k, not the exact amount."
+  },
+  {
+   "fieldname": "advanced_section",
+   "fieldtype": "Section Break",
+   "label": "Advanced",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "salt",
+   "fieldtype": "Data",
+   "label": "Salt",
+   "read_only": 1,
+   "description": "Created on install. Hashes depend on it: if it changes, Becda no longer recognises earlier suppliers and items."
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-29 09:08:43.000000",
+ "modified_by": "Administrator",
+ "module": "Becda",
+ "name": "Becda Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Accounts Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "description": "Becda suggests the expense account and cost center of Purchase Invoice lines."
+}
