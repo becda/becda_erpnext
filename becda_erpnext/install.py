@@ -53,8 +53,10 @@ def after_install():
     for k, v in (("enabled", 1), ("base_url", "https://api.becda.com"), ("timeout", 5),
                  ("suggest_cost_center", 1), ("send_supplier", 1), ("send_item_code", 1),
                  ("send_item_group", 1), ("send_uom", 1), ("send_amount", 1)):
-        stored = frappe.db.get_value("Singles", {"doctype": "Becda Settings", "field": k}, "value")
-        if stored is None:
+        # tabSingles has no "modified" column, so a plain SQL lookup instead of get_value (which orders by it)
+        stored = frappe.db.sql("select value from `tabSingles` where doctype=%s and field=%s",
+                               ("Becda Settings", k))
+        if not stored:
             frappe.db.set_single_value("Becda Settings", k, v)
     _ensure_salt()
 
