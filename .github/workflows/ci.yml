@@ -59,6 +59,10 @@ jobs:
           node-version: 18
       - name: Install MariaDB client
         run: sudo apt-get update && sudo apt-get install -y mariadb-client
+      - name: MariaDB client without SSL (the CI service has no TLS)
+        run: |
+          echo "[client]" > ~/.my.cnf
+          echo "skip-ssl" >> ~/.my.cnf
       - name: Set up bench
         run: |
           pip install frappe-bench
